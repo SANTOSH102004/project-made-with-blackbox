@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MyMvcApp.Models.Product>
+@{
+    ViewData["Title"] = "Product Catalog";
+}
+
+<div class="container">
+    <div class="text-center mb-5">
+        <h1 class="display-4">Welcome to Our Store</h1>
+        <p class="lead">Discover amazing products at great prices!</p>
+    </div>
+
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0">@product.Name</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">@product.Description</p>
+                        <p class="text-muted"><small>Category: @product.Category</small></p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5 mb-0 text-success">$@product.Price</span>
+                            <button class="btn btn-outline-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-5">
+        <p class="text-muted">Total Products: @Model.Count()</p>
+    </div>
+</div>
